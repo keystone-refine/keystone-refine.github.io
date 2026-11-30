@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Keystone: Proper Refinement Matters More Than Accurate SfM Initialization. Project page with interactive 3D results." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Keystone: Proper Refinement Matters More Than Accurate SfM Initialization" />
+    <meta property="og:description" content="Iterative triangulation and bundle adjustment from any initialization: feed-forward, classical or hybrid." />
+    <meta property="og:type" content="website" />
+    <title>Keystone: Proper Refinement Matters More Than Accurate SfM Initialization</title>
+    <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=76" />
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/" } }
+    </script>
+    <script type="module" src="js/main.js?v=76"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+      <header class="title-block wrap narrow">
+        <h1><span class="method-name">Keystone</span>: Proper Refinement Matters More Than Accurate SfM Initialization</h1>
+        <div class="authors" id="authors"></div>
+        <p class="affiliations" id="affiliations"></p>
+        <p class="venue" id="venue"></p>
+        <div class="resource-links" id="resource-links">
+          <a class="button" href="#results">Convergence</a>
+        </div>
+      </header>
+
+      <section class="wrap">
+        <p class="tagline">
+          Take cameras from any method. Refine them with feature matches.<br />
+          Feed-forward, classical and hybrid starts end up in nearly the same place.
+        </p>
+        <figure class="teaser" id="hero">
+          <ol class="flow" aria-label="Pipeline stages"></ol>
+          <div class="teaser-body">
+            <div class="hero-stage">
+              <div class="hero-thumbs" aria-hidden="true"></div>
+              <div class="hero-chip"><span class="hero-step">Loading…</span></div>
+              <div class="hero-progress"><i></i></div>
+            </div>
+            <div class="flow-results"></div>
+          </div>
+          <figcaption>
+            <span>
+              Keystone on the ETH3D exhibition hall (68 images). The run from DVLT is replayed step by step (5 rounds);
+              Solv3R, DGSfM and GLUEMAP are then shown as initialization and result. Points are the depth maps of DVLT
+              unprojected with the current cameras. Cameras and squares are coloured by pose error (blue: below 1°, red:
+              above 10°). Drag to rotate.
+            </span>
+            <span class="hero-controls">
+              <button class="hero-pause" type="button">Pause</button>
+              <button class="hero-replay" type="button">Replay</button>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap narrow" id="abstract-section">
+        <h2>Abstract</h2>
+        <div class="abstract" id="abstract"></div>
+      </section>
+
+      <section class="wrap" id="method">
+        <h2>Method overview</h2>
+        <p class="lead">
+          The initial cameras are treated as a black box and may come from a feed-forward network, classical SfM or a hybrid
+          pipeline. Feature matches are verified geometrically and then used in the refinement loop. The diagram steps through
+          one run; the bottom row shows the pose error of every camera at the current step.
+        </p>
+        <div id="pipeline" class="diagram-card"></div>
+        <details class="paper-figure">
+          <summary>Overview figure from the paper</summary>
+          <img src="assets/media/fig_overview.jpg" alt="Overview of Keystone: images, initial cameras from any method, matches, rounds of triangulation and bundle adjustment, refined reconstruction" loading="lazy" width="1380" height="330" />
+        </details>
+      </section>
+
+      <section class="wrap" id="rounds">
+        <h2>Refinement process</h2>
+        <p class="lead">
+          Keystone repeats R outer rounds (R = 5 by default). Each round triangulates all tracks again at the current cameras and then runs
+          an inner loop of bundle adjustment followed by track completion, merging and filtering, until fewer than 0.1% of
+          the observations change.
+        </p>
+        <div id="round-player"></div>
+        <p class="figure-note">
+          All scenes are initialized with Pi3X. The dense points are its depth maps, shown for visualization only; they move
+          with their cameras. Enable “Triangulated points” to see the sparse 3D points that the refinement itself
+          triangulates and optimizes at the current step.
+        </p>
+      </section>
+
+      <section class="wrap" id="chunking">
+        <h2>Scaling to large scenes</h2>
+        <p class="lead">
+          Scenes too large for one forward pass are predicted in two interleaved partitions of overlapping chunks, placed in a
+          common frame by averaging similarity transformations estimated on their shared images, and then refined as a whole,
+          with no per-chunk refinement or merging.
+        </p>
+        <div id="chunk-demo"></div>
+        <details class="paper-figure">
+          <summary>Partition figure from the paper</summary>
+          <img class="narrow" src="assets/media/fig_partitions.jpg" alt="Interleaved partitions: partition B cuts the same images at different places than partition A" loading="lazy" width="597" height="338" />
+        </details>
+      </section>
+
+      <section class="wrap" id="sequences">
+        <h2>Video sequences and large collections</h2>
+        <p class="lead">
+          The same procedure on two kinds of scenes: long video sequences, cut into chunks of consecutive frames, and
+          large unordered collections of several thousand images, cut by clustering the image retrieval graph. Each
+          run starts from the separate chunk predictions, places them in a common frame by similarity averaging, and
+          then refines all cameras together.
+        </p>
+        <div id="sequence-player"></div>
+        <p class="figure-note">
+          All scenes are initialized with Pi3X. Cameras and points are coloured by chunk until the refinement starts,
+          then cameras are coloured by pose error. On the large collections only the triangulation and the last inner
+          iteration of each round are shown.
+        </p>
+      </section>
+
+      <section class="wrap" id="results">
+        <h2>Convergence from any initialization</h2>
+        <p class="lead">
+          Keystone substantially improves feed-forward, classical and hybrid initializations alike and brings them to nearly
+          the same accuracy. Each row shows the pose accuracy of one method alone and after Keystone.
+        </p>
+        <div id="gain"></div>
+      </section>
+
+      <section class="wrap" id="gallery">
+        <h2>Qualitative results</h2>
+        <div id="gallery-grid"></div>
+      </section>
+
+      <section class="wrap narrow" id="citation">
+        <h2>BibTeX</h2>
+        <div class="citation-box">
+          <button type="button" id="copy-citation">Copy</button>
+          <pre id="bibtex"></pre>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="wrap narrow">
+      <p>Map figures contain map data © OpenStreetMap contributors.</p>
+    </footer>
+    <noscript><p class="noscript">The 3D views and animations on this page need JavaScript.</p></noscript>
+  </body>
+</html>
