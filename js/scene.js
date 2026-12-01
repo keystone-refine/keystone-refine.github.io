@@ -7,7 +7,7 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
-import { clamp, errorColor, onVisible } from "./anim.js?v=76";
+import { clamp, errorColor, onVisible } from "./anim.js?v=77";
 
 const cache = new Map();
 

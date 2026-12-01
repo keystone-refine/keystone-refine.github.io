@@ -2,7 +2,7 @@
 // grouped as in the paper's figure (three panels per group). Numbers come from the paper's tables (assets/gain.json,
 // written by scripts/export_gain.py).
 
-import { el, lerp, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=76";
+import { el, lerp, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=77";
 
 const KIND_COLOR = { ff: "var(--ff)", sfm: "var(--sfm)", hybrid: "var(--hybrid)", video: "var(--video)" };
 const KIND_NAME = { ff: "Feed-forward", sfm: "SfM", hybrid: "Hybrid", video: "Video" };

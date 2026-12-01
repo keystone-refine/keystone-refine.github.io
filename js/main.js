@@ -1,5 +1,5 @@
-import { project } from "./config.js?v=76";
-import { el, whenNear } from "./anim.js?v=76";
+import { project } from "./config.js?v=77";
+import { el, whenNear } from "./anim.js?v=77";
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,11 +43,11 @@ const mount = (id, load) => {
   }));
 };
 const titles = project.sceneTitles;
-mount("hero", async (root) => (await import("./rounds.js?v=76")).mountHero(root, project.heroScene, project.heroRounds, project.heroOthers));
-mount("round-player", async (root) => new (await import("./rounds.js?v=76")).RoundPlayer(root, project.roundScenes, titles));
-mount("pipeline", async (root) => (await import("./pipeline.js?v=76")).mountPipeline(root, "rotunda"));
-mount("chunk-demo", async (root) => (await import("./chunking.js?v=76")).mountChunking(root, project.chunkScene));
-mount("sequence-player", async (root) => new (await import("./rounds.js?v=76")).RoundPlayer(root, null, titles, { groups: project.chunkedScenes, chunked: true }));
-mount("explorer", async (root) => new (await import("./explorer.js?v=76")).Explorer(root, project.explorerScenes, titles));
-mount("gain", async (root) => (await import("./gain.js?v=76")).mountGain(root));
-mount("gallery-grid", async (root) => (await import("./gallery.js?v=76")).mountGallery(root));
+mount("hero", async (root) => (await import("./rounds.js?v=77")).mountHero(root, project.heroScene, project.heroRounds, project.heroOthers));
+mount("round-player", async (root) => new (await import("./rounds.js?v=77")).RoundPlayer(root, project.roundScenes, titles));
+mount("pipeline", async (root) => (await import("./pipeline.js?v=77")).mountPipeline(root, "rotunda"));
+mount("chunk-demo", async (root) => (await import("./chunking.js?v=77")).mountChunking(root, project.chunkScene));
+mount("sequence-player", async (root) => new (await import("./rounds.js?v=77")).RoundPlayer(root, null, titles, { groups: project.chunkedScenes, chunked: true }));
+mount("explorer", async (root) => new (await import("./explorer.js?v=77")).Explorer(root, project.explorerScenes, titles));
+mount("gain", async (root) => (await import("./gain.js?v=77")).mountGain(root));
+mount("gallery-grid", async (root) => (await import("./gallery.js?v=77")).mountGallery(root));

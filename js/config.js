@@ -9,8 +9,8 @@ export const project = {
   ],
   affiliations: "¹ VRG, FEE, Czech Technical University in Prague · ² FMPH, Comenius University in Bratislava · ³ Southeast University · ⁴ CIIRC, Czech Technical University in Prague",
   venue: "", // e.g. "CVPR 2027"; shown under the affiliations when set
-  paperUrl: "", // arXiv link once the paper is online
-  pdfUrl: "",
+  paperUrl: "https://arxiv.org/abs/2611.39121",
+  pdfUrl: "https://arxiv.org/pdf/2611.39121",
   codeUrl: "https://github.com/sithu31296/keystone", // "Code will be made publicly available."
   abstract: [
     "Feed-forward reconstruction networks, e.g., VGGT, predict camera poses and dense geometry for a set of images in a single forward pass. They are highly efficient, making them an attractive alternative to classical Structure-from-Motion (SfM) approaches based on local feature matches. However, their camera pose estimates are clearly less accurate than those obtained by feature-based SfM. Recent work has therefore proposed increasingly elaborate pipelines that combine feed-forward predictions with classical SfM.",
@@ -19,8 +19,8 @@ export const project = {
   ],
   bibtex: `@article{aung2026keystone,
   title   = {Keystone: Proper Refinement Matters More Than Accurate SfM Initialization},
-  author  = {Sithu Aung and Viktor Kocur and Yaqing Ding and Torsten Sattler and Zuzana Kukelova},
-  journal = {arXiv preprint},
+  author  = {Aung, Sithu and Kocur, Viktor and Ding, Yaqing and Sattler, Torsten and Kukelova, Zuzana},
+  journal = {arXiv preprint arXiv:2611.39121},
   year    = {2026}
 }`,
   // Scene ids under assets/scenes/.

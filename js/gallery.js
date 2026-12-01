@@ -1,7 +1,7 @@
 // Qualitative results, grouped by dataset. Each scene shows every method's cameras at initialization (upper row)
 // and after Keystone (lower row), from the paper's individual figure panels (assets/media/gallery.json, written by
 // scripts/export_gallery.py).
-import { el } from "./anim.js?v=76";
+import { el } from "./anim.js?v=77";
 
 const SHOWN = 3; // scenes shown before "Show all"
 
