@@ -1,5 +1,5 @@
-import { project } from "./config.js?v=77";
-import { el, whenNear } from "./anim.js?v=77";
+import { project } from "./config.js?v=81";
+import { el, whenNear } from "./anim.js?v=81";
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,11 +43,31 @@ const mount = (id, load) => {
   }));
 };
 const titles = project.sceneTitles;
-mount("hero", async (root) => (await import("./rounds.js?v=77")).mountHero(root, project.heroScene, project.heroRounds, project.heroOthers));
-mount("round-player", async (root) => new (await import("./rounds.js?v=77")).RoundPlayer(root, project.roundScenes, titles));
-mount("pipeline", async (root) => (await import("./pipeline.js?v=77")).mountPipeline(root, "rotunda"));
-mount("chunk-demo", async (root) => (await import("./chunking.js?v=77")).mountChunking(root, project.chunkScene));
-mount("sequence-player", async (root) => new (await import("./rounds.js?v=77")).RoundPlayer(root, null, titles, { groups: project.chunkedScenes, chunked: true }));
-mount("explorer", async (root) => new (await import("./explorer.js?v=77")).Explorer(root, project.explorerScenes, titles));
-mount("gain", async (root) => (await import("./gain.js?v=77")).mountGain(root));
-mount("gallery-grid", async (root) => (await import("./gallery.js?v=77")).mountGallery(root));
+mount("hero", async (root) => (await import("./rounds.js?v=81")).mountHero(root, project.heroScene, project.heroRounds, project.heroOthers));
+mount("round-player", async (root) => new (await import("./rounds.js?v=81")).RoundPlayer(root, project.roundScenes, titles));
+mount("pipeline", async (root) => (await import("./pipeline.js?v=81")).mountPipeline(root, "rotunda"));
+mount("chunk-demo", async (root) => (await import("./chunking.js?v=81")).mountChunking(root, project.chunkScene));
+mount("sequence-player", async (root) => new (await import("./rounds.js?v=81")).RoundPlayer(root, null, titles, { groups: project.chunkedScenes, chunked: true }));
+mount("explorer", async (root) => new (await import("./explorer.js?v=81")).Explorer(root, project.explorerScenes, titles));
+mount("gain", async (root) => (await import("./gain.js?v=81")).mountGain(root));
+mount("gallery-grid", async (root) => (await import("./gallery.js?v=81")).mountGallery(root));
+
+// In-page links: sections above the target finish loading while the smooth scroll runs and change height, so the
+// scroll can stop short of (or past) the target. Once scrolling has been idle for a moment, align again; a few tries.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  const target = link && link.hash.length > 1 && document.querySelector(link.hash);
+  if (!target) return;
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  let tries = 0, idle = 0;
+  const stop = () => { removeEventListener("scroll", onScroll); clearTimeout(idle); };
+  const check = () => {
+    if (Math.abs(target.getBoundingClientRect().top - padding) <= 4 || ++tries > 4) { stop(); return; }
+    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    idle = setTimeout(check, 400); // in case the browser does not scroll (already in place)
+  };
+  const onScroll = () => { clearTimeout(idle); idle = setTimeout(check, 180); };
+  addEventListener("scroll", onScroll, { passive: true });
+  idle = setTimeout(check, 400);
+  setTimeout(stop, 8000);
+});

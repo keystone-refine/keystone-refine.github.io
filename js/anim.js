@@ -7,10 +7,10 @@ export const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const lerp = (a, b, t) => a + (b - a) * t;
 
 /** Calls back with true/false as the element enters or leaves the viewport. */
-export function onVisible(element, callback, threshold = 0.15) {
+export function onVisible(element, callback, threshold = 0.15, rootMargin = "0px") {
   const observer = new IntersectionObserver(
     (entries) => entries.forEach((entry) => callback(entry.isIntersecting)),
-    { threshold },
+    { threshold, rootMargin },
   );
   observer.observe(element);
   return observer;

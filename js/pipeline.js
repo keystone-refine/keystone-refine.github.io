@@ -1,8 +1,8 @@
 // The pipeline as an animated diagram. It replays the snapshots of a real run: the dot walks the loop step by
 // step, and the row of chips shows every camera's pose error at that moment.
 
-import { loadScene } from "./scene.js?v=77";
-import { clamp, el, errorColor, onVisible, pulse, reducedMotion, smooth, svg } from "./anim.js?v=77";
+import { loadScene } from "./scene.js?v=81";
+import { clamp, el, errorColor, onVisible, pulse, reducedMotion, smooth, svg } from "./anim.js?v=81";
 
 const NODES = {
   images: { x: 16, y: 150, w: 112, h: 96 },

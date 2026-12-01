@@ -2,8 +2,8 @@
 // chunked run: the chunk memberships and the alignment are those the pipeline computed for this scene.
 
 import * as THREE from "three";
-import { SceneView, loadScene, webglAvailable } from "./scene.js?v=77";
-import { clamp, el, hexToRgb, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=77";
+import { SceneView, loadScene, webglAvailable } from "./scene.js?v=81";
+import { clamp, el, hexToRgb, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=81";
 
 const PALETTE = ["#2a78d6", "#eb6834", "#eda100", "#8a5fd6", "#e34948", "#1f9bb5", "#e87ba4", "#8a5a3c", "#5d6b82", "#c2478f", "#3f5f8f", "#b88a00"];
 const colorOf = (index) => PALETTE[index % PALETTE.length];

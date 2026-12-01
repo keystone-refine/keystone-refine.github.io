@@ -1,8 +1,8 @@
 // The refinement, step by step: a scrubbable player over the real snapshots of a run (start, every round's
 // triangulation, every inner iteration, every round end), and the short hero version of the same data.
 
-import { SceneView, loadScene, webglAvailable } from "./scene.js?v=77";
-import { clamp, el, errorColor, hexToRgb, lerp, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=77";
+import { SceneView, loadScene, webglAvailable } from "./scene.js?v=81";
+import { clamp, el, errorColor, hexToRgb, lerp, onVisible, reducedMotion, smooth, svg } from "./anim.js?v=81";
 
 const STEP_SECONDS = 0.62;
 const fmt = new Intl.NumberFormat("en-US");

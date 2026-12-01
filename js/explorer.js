@@ -1,8 +1,8 @@
 // Explore in 3D: one scene, the same feed-forward depth maps, and the cameras of every method. Switching method
 // moves the cameras (and with them the points) from one solution to the other.
 
-import { SceneView, loadScene, webglAvailable } from "./scene.js?v=77";
-import { el, reducedMotion, smooth } from "./anim.js?v=77";
+import { SceneView, loadScene, webglAvailable } from "./scene.js?v=81";
+import { el, reducedMotion, smooth } from "./anim.js?v=81";
 
 const KIND_LABEL = { ff: "Feed-forward", ours: "With Keystone", sfm: "Classical SfM", hybrid: "Hybrid", video: "Video", gt: "Reference" };
 
